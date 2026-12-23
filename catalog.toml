@@ -30,5 +30,5 @@ added_at = 1798065529
 author = "noctalia"
 license = "MIT"
 icon = "notes"
-description = "Quick text notes in a side panel you can lock open (fork of noctalia/notes 1.4.0)."
+description = "Quick text notes in a side panel you can lock open, with adjustable text size (fork of noctalia/notes 1.4.0)."
 plugin_api = 26

@@ -44,6 +44,23 @@ local readErrorPath = nil -- note whose last read failed, to avoid repeat notifi
 local render
 local checkExternalChanges -- declared here: update() calls it before it is defined
 
+-- Optional text size. Pixel fonts such as Cozette are only sharp at an exact
+-- size, so the title doubles it and drops the (synthetic) bold.
+local fontSize = nil
+
+local function sized(props)
+  props.fontSize = fontSize or props.fontSize
+  return props
+end
+
+local function label(props)
+  return ui.label(sized(props))
+end
+
+local function input(props)
+  return ui.input(sized(props))
+end
+
 local function tr(key)
   return noctalia.tr(key)
 end
@@ -417,7 +434,7 @@ end
 
 local function deleteControls(file)
   return {
-    ui.label({ text = tr("confirm_delete"), color = "error" }),
+    label({ text = tr("confirm_delete"), color = "error" }),
     ui.button({
       glyph = "check",
       variant = "primary",
@@ -448,7 +465,7 @@ local function listRow(file)
   local isHovered = hoveredKey == file
   -- Label elides natively with maxLines=1; the row wrapper supplies the click target.
   local titleChildren = {
-    ui.label({
+    label({
       text = displayName(file),
       maxLines = 1,
       flexGrow = 1,
@@ -527,7 +544,7 @@ local function listView()
             size = 14,
             color = isHovered and "surface" or "on_surface",
           }),
-        ui.label({
+        label({
             text = tr("scratchpad"),
             maxLines = 1,
             flexGrow = 1,
@@ -540,7 +557,7 @@ local function listView()
     table.insert(rows, listRow(file))
   end
   if #files == 0 then
-    table.insert(rows, ui.label({ text = tr("empty"), color = "on_surface_variant" }))
+    table.insert(rows, label({ text = tr("empty"), color = "on_surface_variant" }))
   end
   return ui.scroll({ flexGrow = 1, gap = 4 }, rows)
 end
@@ -563,7 +580,7 @@ local function editorHeader()
   end
   local children = {
     ui.button({ glyph = "arrow-left", variant = "ghost", onClick = "onBack" }),
-    ui.input({
+    input({
       key = "rename-" .. current,
       value = displayName(current),
       onSubmit = "onRename",
@@ -581,7 +598,7 @@ end
 local function editorView()
   return ui.column({ flexGrow = 1, gap = 8, align = "stretch" }, {
     editorHeader(),
-    ui.input({
+    input({
       -- The rev reseeds the (uncontrolled) editor when the file changed under us.
       key = "editor-" .. current .. "-" .. editorRev,
       value = buffer,
@@ -592,7 +609,7 @@ local function editorView()
       onChange = "onEdited",
       onSubmit = "onFlushNow",
     }),
-    ui.label({
+    label({
       text = editorStatusLine(),
       fontSize = 11,
       color = "on_surface_variant",
@@ -603,7 +620,13 @@ end
 render = function()
   local isEditor = view == "editor" and current ~= nil
   local header = {
-    ui.label({ text = tr("title"), fontSize = 16, fontWeight = "bold", color = "on_surface", flexGrow = 1 }),
+    ui.label({
+      text = tr("title"),
+      fontSize = fontSize and fontSize * 2 or 16,
+      fontWeight = fontSize and "normal" or "bold",
+      color = "on_surface",
+      flexGrow = 1,
+    }),
   }
   if not isEditor then
     table.insert(header, ui.button({
@@ -657,6 +680,8 @@ function onOpen(context)
   noctalia.state.set("notes_open", MODE)
   notesDir = dirs.resolveNotesDir()
   cornerRadiusScale = noctalia.getSetting("shell.corner_radius_scale")
+  local size = tonumber(noctalia.getConfig("font_size")) or 0
+  fontSize = size > 0 and size or nil
   closeButton = noctalia.getSetting("shell.show_close_buttons") ~= false
   local rawExt = noctalia.string.trim(noctalia.getConfig("extension"))
   suffixes = {}

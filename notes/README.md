@@ -1,4 +1,14 @@
-# Notes
+# Notes (lockable)
+
+Fork of the official [`noctalia/notes`](https://github.com/noctalia-dev/official-plugins)
+1.4.0 with two additions:
+
+- A lock button in the header keeps the panel open when you click elsewhere or
+  open another panel. The panel always opens unlocked. The locked panel is a
+  second entry, `digitalily/notes:locked`, because Noctalia fixes a panel's
+  persistence in the manifest.
+- `font_size` sets the text size, for pixel fonts that are only sharp at an
+  exact size.
 
 Quick notes in a full-height side panel, stored as plain text files in a
 directory you control - yours to sync, edit externally, and grep.

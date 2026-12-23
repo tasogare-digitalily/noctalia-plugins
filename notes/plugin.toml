@@ -7,7 +7,7 @@ license = "MIT"
 dependencies = []
 tags = ["productivity"]
 icon = "notes"
-description = "Quick text notes in a side panel you can lock open (fork of noctalia/notes 1.4.0)."
+description = "Quick text notes in a side panel you can lock open, with adjustable text size (fork of noctalia/notes 1.4.0)."
 
 [[setting]]
 key = "notes_dir"
@@ -22,6 +22,16 @@ type = "string"
 label_key = "settings.extension.label"
 description_key = "settings.extension.description"
 default = "md"
+
+[[setting]]
+key = "font_size"
+type = "double"
+label_key = "settings.font_size.label"
+description_key = "settings.font_size.description"
+default = 0.0
+min = 0.0
+max = 40.0
+step = 0.1
 
 [[panel]]
 id = "panel"

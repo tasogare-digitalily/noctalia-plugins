@@ -27,6 +27,10 @@
       "description": "Comma-separated extensions for note files (without the dot, e.g. 'md, txt, org'); only files with these extensions are listed",
       "label": "File Extensions"
     },
+    "font_size": {
+      "description": "Text size in the panel; 0 uses the default. Pixel fonts look sharp only at an exact size, e.g. 10.4 for Cozette at 1.25x display scale.",
+      "label": "Text Size"
+    },
     "glyph": {
       "label": "Bar Glyph"
     },
