@@ -1,0 +1,18 @@
+id          = "digitalily/app-workspaces"
+name        = "App Workspaces"
+version     = "1.0.0"
+plugin_api  = 24
+author      = "digitalily"
+description = "Popup to toggle special workspaces for Spotify, Discord, Steam, and Mail."
+
+[[widget]]
+id    = "trigger"
+entry = "widget.luau"
+
+[[panel]]
+id              = "menu"
+entry           = "panel.luau"
+width           = 200
+height          = 220
+placement       = "attached"
+open_near_click = true
