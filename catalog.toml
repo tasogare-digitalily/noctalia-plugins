@@ -8,3 +8,15 @@ author = "digitalily"
 icon = "apps"
 description = "Popup to toggle special workspaces for Spotify, Discord, Steam, and Mail."
 plugin_api = 24
+
+[[plugin]]
+id = "digitalily/spotify-overlay"
+name = "Spotify Overlay"
+version = "1.0.0"
+updated_at = 1798055035
+added_at = 1798055035
+author = "digitalily"
+icon = "brand-spotify"
+description = "Floating now-playing overlay for Spotify with art, transport controls and progress."
+plugin_api = 31
+dependencies = ["playerctl"]

@@ -1,0 +1,21 @@
+id          = "digitalily/spotify-overlay"
+name        = "Spotify Overlay"
+version     = "1.0.0"
+plugin_api  = 31
+author      = "digitalily"
+icon        = "brand-spotify"
+dependencies = ["playerctl"]
+description = "Floating now-playing overlay for Spotify with art, transport controls and progress."
+
+# Toggle: noctalia msg panel-toggle digitalily/spotify-overlay:overlay
+# Position/layer can be changed in Settings -> Plugins -> Spotify Overlay.
+[[panel]]
+id                       = "overlay"
+entry                    = "overlay.luau"
+width                    = 346
+height                   = 86
+placement                = "floating"
+position                 = "top_right"
+persistent               = true
+dismiss_on_outside_click = false
+keyboard_focus           = "none"
