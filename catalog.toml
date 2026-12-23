@@ -20,3 +20,15 @@ icon = "brand-spotify"
 description = "Floating now-playing overlay for Spotify with art, transport controls and progress."
 plugin_api = 31
 dependencies = ["playerctl"]
+
+[[plugin]]
+id = "digitalily/notes"
+name = "Notes (lockable)"
+version = "1.5.0"
+updated_at = 1798065529
+added_at = 1798065529
+author = "noctalia"
+license = "MIT"
+icon = "notes"
+description = "Quick text notes in a side panel you can lock open (fork of noctalia/notes 1.4.0)."
+plugin_api = 26
