@@ -124,7 +124,7 @@ local function artNode()
     width = ART,
     height = ART,
     radius = 8,
-    fill = "surface_variant",
+    fill = "surface_container",
     align = "center",
     justify = "center",
   }, {
@@ -179,7 +179,7 @@ local function seekBar(positionSec, lengthSec)
     }, {
       ui.box({
         height = 4,
-        fill = i <= filled and "primary" or "surface_variant",
+        fill = i <= filled and "primary" or "surface_container",
       }),
     })
   end

@@ -12,8 +12,8 @@ plugin_api = 24
 [[plugin]]
 id = "digitalily/spotify-overlay"
 name = "Spotify Overlay"
-version = "1.0.0"
-updated_at = 1798055035
+version = "1.0.1"
+updated_at = 1798063600
 added_at = 1798055035
 author = "digitalily"
 icon = "brand-spotify"

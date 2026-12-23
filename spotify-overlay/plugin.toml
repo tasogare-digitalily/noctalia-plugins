@@ -1,6 +1,6 @@
 id          = "digitalily/spotify-overlay"
 name        = "Spotify Overlay"
-version     = "1.0.0"
+version     = "1.0.1"
 plugin_api  = 31
 author      = "digitalily"
 icon        = "brand-spotify"
