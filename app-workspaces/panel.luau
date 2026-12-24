@@ -1,9 +1,4 @@
--- Hyprland calls these special workspaces, Umbriel calls them scratchpads.
 local function toggleSpecial(name)
-  if (noctalia.getenv("UMBRIEL_SOCKET") or "") ~= "" then
-    noctalia.runAsync({ "umbriel", "msg", "scratchpad-toggle", name })
-    return
-  end
   noctalia.runAsync({ "hyprctl", "dispatch", "hl.dsp.workspace.toggle_special(\"" .. name .. "\")" })
 end
 

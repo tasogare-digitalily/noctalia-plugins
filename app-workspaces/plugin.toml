@@ -1,9 +1,9 @@
 id          = "digitalily/app-workspaces"
 name        = "App Workspaces"
-version     = "1.1.0"
+version     = "1.0.0"
 plugin_api  = 24
 author      = "digitalily"
-description = "Popup to toggle special workspaces (Hyprland) or scratchpads (Umbriel) for Spotify, Discord, Steam, and Mail."
+description = "Popup to toggle special workspaces for Spotify, Discord, Steam, and Mail."
 
 [[widget]]
 id    = "trigger"
