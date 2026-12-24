@@ -34,6 +34,9 @@ local sortByDate = false
 local pins = {} -- filename -> true; persisted in a sidecar next to the notes
 local hoveredKey = nil
 local cornerRadiusScale = 1.0
+-- Rows sit on the panel, which is already tinted with "surface": a light tint
+-- keeps them see-through, where a solid fill would hide the panel transparency.
+local ROW_FILL = "surface/0.35"
 local closeButton = true
 local watchedSignature = "" -- note directory signature when it was last checked
 local conflictNote = nil -- note whose conflict is being reported
@@ -487,7 +490,7 @@ local function listRow(file)
       align = "center",
       padding = 8,
       paddingH = 12,
-      fill = isHovered and "tertiary" or "surface",
+      fill = isHovered and "tertiary" or ROW_FILL,
       radius = 6 * cornerRadiusScale,
       onHover = "onRowHover",
       onClick = function()
@@ -534,7 +537,7 @@ local function listView()
         align = "center",
         padding = 8,
         paddingH = 12,
-        fill = isHovered and "tertiary" or "surface",
+        fill = isHovered and "tertiary" or ROW_FILL,
         radius = 6 * cornerRadiusScale,
         onHover = "onRowHover",
         onClick = "onOpenScratchpad",

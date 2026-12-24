@@ -24,8 +24,8 @@ dependencies = ["playerctl"]
 [[plugin]]
 id = "digitalily/notes"
 name = "Notes (lockable)"
-version = "1.5.0"
-updated_at = 1798065529
+version = "1.5.1"
+updated_at = 1798092602
 added_at = 1798065529
 author = "noctalia"
 license = "MIT"

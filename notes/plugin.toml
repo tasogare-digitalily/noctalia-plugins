@@ -1,6 +1,6 @@
 id = "digitalily/notes"
 name = "Notes (lockable)"
-version = "1.5.0"
+version = "1.5.1"
 plugin_api = 26
 author = "noctalia"
 license = "MIT"
