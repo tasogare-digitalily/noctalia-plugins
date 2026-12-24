@@ -1,8 +1,8 @@
 [[plugin]]
 id = "digitalily/app-workspaces"
 name = "App Workspaces"
-version = "1.0.0"
-updated_at = 1798054871
+version = "1.1.0"
+updated_at = 1798092453
 added_at = 1798054871
 author = "digitalily"
 icon = "apps"
