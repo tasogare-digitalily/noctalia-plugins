@@ -83,10 +83,10 @@ local function bumpNotesState()
   noctalia.state.set("notes_bump", (type(bump) == "number" and bump or 0) + 1)
 end
 
--- A locked panel can already be open. It then picks the
+-- The panel can already be open. It then picks the
 -- target up from the shared state; toggling would close it instead.
 local function showPanel()
-  if noctalia.state.get("notes_open") ~= "locked" then
+  if noctalia.state.get("notes_open") ~= true then
     noctalia.togglePanel(PANEL_ID)
   end
 end

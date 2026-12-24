@@ -1,7 +1,7 @@
 id = "digitalily/notes"
 name = "Notes (lockable)"
-version = "1.5.1"
-plugin_api = 26
+version = "1.6.0"
+plugin_api = 54
 author = "noctalia"
 license = "MIT"
 dependencies = []
@@ -33,6 +33,7 @@ min = 0.0
 max = 40.0
 step = 0.1
 
+# Persistent so that it can be locked open; while unlocked, "backdrop" closes it.
 [[panel]]
 id = "panel"
 entry = "panel.luau"
@@ -40,17 +41,16 @@ width = 420
 height = "fill"
 placement = "floating"
 position = "center_right"
-
-# Opened by the lock button in place of "panel".
-[[panel]]
-id = "locked"
-entry = "locked.luau"
-width = 420
-height = "fill"
-placement = "floating"
-position = "center_right"
 persistent = true
 dismiss_on_outside_click = false
+
+# Under the panel and clear of the bar. While unlocked it makes the panel less
+# see-through and reports outside clicks.
+[[layer]]
+id = "backdrop"
+entry = "backdrop.luau"
+layer = "top"
+anchors = ["top", "bottom", "left", "right"]
 
 [[launcher_provider]]
 id = "launcher"

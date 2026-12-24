@@ -13,8 +13,7 @@ function update()
 end
 
 function onClick()
-  local locked = noctalia.state.get("notes_open") == "locked"
-  noctalia.togglePanel(locked and "digitalily/notes:locked" or "digitalily/notes:panel")
+  noctalia.togglePanel("digitalily/notes:panel")
 end
 
 render()

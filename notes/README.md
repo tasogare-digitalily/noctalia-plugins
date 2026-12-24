@@ -4,9 +4,10 @@ Fork of the official [`noctalia/notes`](https://github.com/noctalia-dev/official
 1.4.0 with two additions:
 
 - A lock button in the header keeps the panel open when you click elsewhere or
-  open another panel. The panel always opens unlocked. The locked panel is a
-  second entry, `digitalily/notes:locked`, because Noctalia fixes a panel's
-  persistence in the manifest.
+  open another panel. The panel always opens unlocked. Locking changes only the
+  background, which turns see-through. Noctalia fixes a panel's persistence in
+  the manifest, so the panel is always persistent, and a layer behind it closes
+  it on an outside click while it is unlocked.
 - `font_size` sets the text size, for pixel fonts that are only sharp at an
   exact size.
 
@@ -18,7 +19,7 @@ directory you control - yours to sync, edit externally, and grep.
 | Field | Value |
 | --- | --- |
 | ID | `digitalily/notes` |
-| Entries | Panel: `panel`; bar widget: `notes`; launcher provider: `launcher` |
+| Entries | Panel: `panel`; layer: `backdrop`; bar widget: `notes`; launcher provider: `launcher` |
 | Launcher Prefix | `/nt` |
 
 ## Usage
@@ -52,7 +53,7 @@ unsaved text as a copy in the `.conflicts` folder inside the notes directory.
 handling of launcher quick-captures run whether it is on or off.
 
 The panel close button respects `shell.show_close_buttons`; if the setting is
-missing, the button stays visible. Requires plugin API 26.
+missing, the button stays visible. Requires plugin API 54.
 
 The `/nt` launcher command writes down a thought without opening the panel:
 type it, press Enter, done.

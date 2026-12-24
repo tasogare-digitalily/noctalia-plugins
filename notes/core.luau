@@ -6,9 +6,9 @@
 -- autosave (flushes after a short pause in typing, on navigation, and on panel
 -- close).
 --
--- Shared by two panel entries: "panel" (closes on an outside click) and "locked"
--- (persistent). Whether a panel persists is fixed in the manifest, so the lock
--- button swaps one for the other and hands the view over through shared state.
+-- Whether a panel persists is fixed in the manifest, so this one always does, and
+-- the lock button only changes its state: nothing is closed or reopened. While it
+-- is unlocked, the "backdrop" layer behind it is filled in and reports outside clicks.
 
 local AUTOSAVE_IDLE_TICKS = 2 -- 1s panel ticks with no edits before a flush
 local SCRATCHPAD_BASE = "scratchpad"
@@ -20,7 +20,8 @@ local notesDir = ""
 local suffixes = { ".md" } -- "." .. each configured extension, resolved in onOpen
 local defaultSuffix = ".md"
 local files = {}
-local MODE = "panel" -- "panel" | "locked", set by the entry through setup()
+local locked = false
+local openedAt = 0
 local isOpen = false
 local view = "list" -- "list" | "editor"
 local current = nil -- filename ("foo.md") while the editor is open
@@ -640,7 +641,6 @@ render = function()
     }))
   end
   table.insert(header, ui.button({ key = "header-new", glyph = "plus", variant = "primary", onClick = "onNewNote" }))
-  local locked = MODE == "locked"
   table.insert(header, ui.button({
     key = "header-lock",
     glyph = locked and "lock" or "lock-open",
@@ -658,7 +658,7 @@ render = function()
   }))
 end
 
--- Lets whichever panel opens next continue from this one's view.
+-- Lets the panel continue from the same view when it next opens.
 local function rememberView()
   noctalia.state.set("notes_last", view == "editor" and current or "")
   noctalia.state.set("notes_sort", sortByDate)
@@ -680,7 +680,13 @@ end
 
 function onOpen(context)
   isOpen = true
-  noctalia.state.set("notes_open", MODE)
+  noctalia.state.set("notes_open", true)
+  locked = false
+  noctalia.state.set("notes_locked", false)
+  noctalia.state.set("notes_output", noctalia.focusedOutputName() or "")
+  noctalia.layer.configure("backdrop", { clickThrough = false })
+  openedAt = noctalia.nowMs()
+  noctalia.layer.show("backdrop")
   notesDir = dirs.resolveNotesDir()
   cornerRadiusScale = noctalia.getSetting("shell.corner_radius_scale")
   local size = tonumber(noctalia.getConfig("font_size")) or 0
@@ -746,11 +752,9 @@ end
 function onClose()
   isOpen = false
   flush()
-  -- After a swap the other panel already owns these.
-  if noctalia.state.get("notes_open") == MODE then
-    rememberView()
-    noctalia.state.set("notes_open", "")
-  end
+  noctalia.layer.hide("backdrop")
+  rememberView()
+  noctalia.state.set("notes_open", false)
   panel.setWantsSecondTicks(false)
 end
 
@@ -850,13 +854,10 @@ function onBack()
 end
 
 function onToggleLock()
-  if not flush() then
-    render()
-    return
-  end
-  rememberView()
-  -- The panel that opens announces itself in "notes_open"; this one then closes.
-  noctalia.togglePanel("digitalily/notes:" .. (MODE == "locked" and "panel" or "locked"))
+  locked = not locked
+  noctalia.state.set("notes_locked", locked)
+  noctalia.layer.configure("backdrop", { clickThrough = locked })
+  render()
 end
 
 function onClosePanel()
@@ -943,17 +944,23 @@ noctalia.state.watch("notes_bump", function(_value)
   handleExternalChange()
 end)
 
-local function setup(mode)
-  MODE = mode
-  if noctalia.state.get("notes_open") == MODE then
-    noctalia.state.set("notes_open", "")
-  end
-end
+-- A reload closes the panel without onClose.
+noctalia.state.set("notes_open", false)
+noctalia.layer.hide("backdrop")
 
--- Only one of the two panels is up at a time.
-noctalia.state.watch("notes_open", function(mode)
-  if isOpen and type(mode) == "string" and mode ~= "" and mode ~= MODE then
+noctalia.state.watch("notes_dismiss", function(_value)
+  if isOpen and not locked then
     panel.close()
+  end
+end)
+
+-- Opening another panel also closes an unlocked one. The first moments are
+-- skipped, because this panel's own surface is reported as well.
+noctalia.compositor.subscribe({}, function(event, data)
+  if event == "openlayer" and isOpen and not locked and noctalia.nowMs() - openedAt > 500 then
+    if data == "noctalia-panel" or data == "noctalia-attached-panel" then
+      panel.close()
+    end
   end
 end)
 
@@ -974,7 +981,6 @@ noctalia.state.watch("open_home", function(value)
 end)
 
 return {
-  setup = setup,
   onOpen = onOpen,
   onClose = onClose,
   update = update,

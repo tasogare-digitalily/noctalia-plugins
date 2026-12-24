@@ -1,9 +1,8 @@
 --!nonstrict
--- Normal notes panel: closes when you click elsewhere.
+-- The notes panel.
 -- The host looks callbacks up in the entry, so re-export them from the module.
 
 local core = require("./core.luau")
-core.setup("panel")
 
 onOpen = core.onOpen
 onClose = core.onClose
