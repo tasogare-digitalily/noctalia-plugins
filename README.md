@@ -4,7 +4,7 @@ My plugins for the [Noctalia](https://noctalia.dev) shell.
 
 | Plugin | What it does |
 |---|---|
-| `app-workspaces` | Bar button with a popup that toggles the Spotify, Discord, Steam and Mail special workspaces in Hyprland |
+| `app-workspaces` | Bar button with a popup that toggles the Spotify, Discord, Steam and Mail special workspaces in Hyprland, or scratchpads of the same names in Umbriel |
 | `spotify-overlay` | Floating now-playing overlay for Spotify with cover art, controls and a seek bar. Needs `playerctl`. |
 | `notes` | Fork of the official `noctalia/notes` with a lock button that keeps the panel open when you click elsewhere |
 
